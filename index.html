@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anjali Shyamjith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #FCF5EE;
+      --blush:   #FFC4C4;
+      --rose:    #EE6983;
+      --crimson: #850E35;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--crimson);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2.5rem 4rem;
+      position: relative;
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(238, 105, 131, 0.2);
+      margin-bottom: 4rem;
+      position: relative;
+    }
+
+    .header-left h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.05;
+      color: var(--crimson);
+    }
+
+    .header-left h1 em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--rose);
+    }
+
+    .header-left .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.75rem;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 0.82rem;
+    }
+
+    .header-right a {
+      display: block;
+      color: var(--rose);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      line-height: 2;
+      transition: color 0.2s;
+    }
+
+    .header-right a:hover { color: var(--crimson); }
+
+    /* ── BLOCK ── */
+    .block {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 2rem 3.5rem;
+      padding-bottom: 3.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid rgba(238, 105, 131, 0.15);
+      position: relative;
+    }
+
+    .block:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .block-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      padding-top: 0.2rem;
+    }
+
+    .block-content {
+      font-size: 0.97rem;
+      color: #7a2a45;
+      line-height: 1.85;
+    }
+
+    .about-text p + p { margin-top: 1rem; }
+
+    /* ── SKILLS ── */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.7rem;
+      background: rgba(255, 196, 196, 0.35);
+      color: var(--crimson);
+      border-radius: 2px;
+    }
+
+    /* ── PROJECTS ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .project-card {
+      border: 1px solid rgba(238, 105, 131, 0.25);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(133, 14, 53, 0.1);
+    }
+
+    .project-thumb {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: rgba(133, 14, 53, 0.12);
+      font-weight: 600;
+    }
+
+    .project-card:nth-child(1) .project-thumb { background: rgba(255, 196, 196, 0.3); }
+    .project-card:nth-child(2) .project-thumb { background: rgba(238, 105, 131, 0.12); }
+    .project-card:nth-child(3) .project-thumb { background: rgba(133, 14, 53, 0.07); }
+
+    .project-body { padding: 1rem 1.2rem 1.3rem; }
+
+    .project-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-desc {
+      font-size: 0.82rem;
+      color: #a04060;
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(238, 105, 131, 0.15);
+      font-size: 0.75rem;
+      color: var(--rose);
+      opacity: 0.6;
+      text-align: center;
+      position: relative;
+    }
+
+    /* ── FADE ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .page { padding: 3rem 1.4rem 3rem; }
+      header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .header-right { text-align: left; }
+      .block { grid-template-columns: 1fr; gap: 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+    <circle cx="120" cy="28" r="10" stroke="#EE6983" stroke-width="1.5"/>
+    <!-- tiny filled dot inside -->
+    <circle cx="120" cy="28" r="3" fill="#EE6983"/>
+    <!-- sparkle cross -->
+    <line x1="52" y1="18" x2="52" y2="38" stroke="#850E35" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="42" y1="28" x2="62" y2="28" stroke="#850E35" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="47" y1="23" x2="57" y2="33" stroke="#850E35" stroke-width="0.8" stroke-linecap="round"/>
+    <line x1="57" y1="23" x2="47" y2="33" stroke="#850E35" stroke-width="0.8" stroke-linecap="round"/>
+    <!-- wavy squiggle line -->
+    <path d="M20 80 Q30 70 40 80 Q50 90 60 80 Q70 70 80 80 Q90 90 100 80" stroke="#FFC4C4" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+    <!-- little flower: center + petals -->
+    <circle cx="130" cy="100" r="5" fill="#FFC4C4"/>
+    <circle cx="130" cy="88" r="4" fill="#EE6983" opacity="0.6"/>
+    <circle cx="130" cy="112" r="4" fill="#EE6983" opacity="0.6"/>
+    <circle cx="118" cy="100" r="4" fill="#EE6983" opacity="0.6"/>
+    <circle cx="142" cy="100" r="4" fill="#EE6983" opacity="0.6"/>
+    <!-- tiny triangle -->
+    <polygon points="30,120 22,136 38,136" stroke="#EE6983" stroke-width="1.2" fill="none" stroke-linejoin="round"/>
+    <!-- dotted arc -->
+    <path d="M60 130 A30 30 0 0 1 110 130" stroke="#850E35" stroke-width="1" stroke-dasharray="3 4" fill="none" stroke-linecap="round"/>
+  </svg>
+
+    <line x1="40" y1="10" x2="40" y2="170" stroke="#FFC4C4" stroke-width="1" stroke-dasharray="2 5" stroke-linecap="round"/>
+    <!-- heart -->
+    <path d="M40 60 C40 60 28 50 28 40 C28 34 34 30 40 36 C46 30 52 34 52 40 C52 50 40 60 40 60Z" fill="#EE6983" opacity="0.4"/>
+    <!-- tiny star -->
+    <path d="M40 110 L42 116 L48 116 L43 120 L45 126 L40 122 L35 126 L37 120 L32 116 L38 116Z" fill="#850E35" opacity="0.3"/>
+  </svg>
+
+    <polygon points="50,12 78,50 50,88 22,50" stroke="#EE6983" stroke-width="1.3" fill="none" stroke-linejoin="round"/>
+    <!-- small dot cluster -->
+    <circle cx="30" cy="108" r="3" fill="#FFC4C4"/>
+    <circle cx="42" cy="115" r="2" fill="#EE6983" opacity="0.5"/>
+    <circle cx="54" cy="108" r="3.5" fill="#FFC4C4"/>
+    <circle cx="66" cy="116" r="2" fill="#850E35" opacity="0.25"/>
+    <!-- small spiral-ish arc -->
+    <path d="M50 100 Q60 92 58 82 Q56 72 48 74" stroke="#850E35" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.5"/>
+  </svg>
+
+    <path d="M20 20 Q85 10 170 20 Q255 30 320 20" stroke="#FFC4C4" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <!-- little leaf buds off the branch -->
+    <ellipse cx="80" cy="13" rx="6" ry="3" fill="#EE6983" opacity="0.35" transform="rotate(-20 80 13)"/>
+    <ellipse cx="130" cy="24" rx="5" ry="2.5" fill="#EE6983" opacity="0.35" transform="rotate(15 130 24)"/>
+    <ellipse cx="200" cy="16" rx="6" ry="3" fill="#850E35" opacity="0.2" transform="rotate(-10 200 16)"/>
+    <ellipse cx="260" cy="24" rx="5" ry="2.5" fill="#EE6983" opacity="0.3" transform="rotate(20 260 24)"/>
+    <!-- tiny dots as berries -->
+    <circle cx="170" cy="19" r="3" fill="#850E35" opacity="0.25"/>
+    <circle cx="108" cy="18" r="2" fill="#EE6983" opacity="0.4"/>
+    <circle cx="230" cy="20" r="2.5" fill="#FFC4C4" opacity="0.7"/>
+  </svg>
+
+  <!-- HEADER -->
+  <header class="fade-up">
+    <div class="header-left">
+      <p class="eyebrow">CS Student &amp; Developer</p>
+      <h1>Anjali<br /><em>Shyamjith</em></h1>
+    </div>
+    <div class="header-right">
+      <a href="mailto:anjalishyamjith10@gmail.com">anjalishyamjith10@gmail.com</a>
+      <a href="https://github.com/anjali-shyamjith" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/anjali-shyamjith-383300338/" target="_blank">LinkedIn</a>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <div class="block fade-up">
+    <span class="block-label">About</span>
+    <div class="block-content about-text">
+      <p>CS student from Kerala, India, in my final years of undergrad. I build things — Flask apps, database systems, Linux programs — and I'm most at home when a problem is genuinely interesting.</p>
+      <p>Outside of code: fiction reader, occasional designer, film enjoyer.</p>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="block fade-up">
+    <span class="block-label">Skills</span>
+    <div class="block-content">
+      <div class="skills-list">
+        <span class="tag">Python</span>
+        <span class="tag">C</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">SQL</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">Flask</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Git</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="block fade-up">
+    <span class="block-label">Projects</span>
+    <div class="block-content" style="width:100%">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-thumb">W?</div>
+          <div class="project-body">
+            <h3 class="project-name">What's Next?</h3>
+            <p class="project-desc">Mood-based media recommender using the TMDB API. Built with HTML/CSS/JS, hosted on Vercel.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">&#x1F6D2;</div>
+          <div class="project-body">
+            <h3 class="project-name">Online Shopping System</h3>
+            <p class="project-desc">Full-stack app with Flask &amp; MySQL — triggers, views, session auth, role-separated interfaces.</p>
+          </div>
+        </div>
+        <div class="project-card">
+          <div class="project-thumb">&#x1F39F;</div>
+          <div class="project-body">
+            <h3 class="project-name">Canteen Token App</h3>
+            <p class="project-desc">Designathon project — food token booking for a college canteen, focused on reducing queue times.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Anjali Shyamjith</footer>
+</div>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
